@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Rich Pearl, New Year 2027</title>
+<meta name="claude:search" content="A pink romantic New Year 2027 greeting for Rich Pearl from AJ. Open a sealed letter, tap flowers to reveal wishes, watch a countdown to midnight and send up a shower of hearts.">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffdbe6;--paper:#fff8f9;--ink:#4a1230;--rose:#c81e5b;--blush:#ff9dbb;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b0a1c;--paper:#43142d;--ink:#ffe4ee;--rose:#ff76a4;--blush:#a83363;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2b0a1c;--paper:#43142d;--ink:#ffe4ee;--rose:#ff76a4;--blush:#a83363;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.75 Lora,Georgia,serif;text-align:center;overflow-x:hidden}
+main{max-width:34rem;margin:auto;padding:0 1.25rem}
+section{padding:3rem 0}
+h1,h2{font-family:Parisienne,cursive;font-weight:400;color:var(--rose);line-height:1.15;margin:0 0 1rem}
+h1{font-size:clamp(3.6rem,17vw,6rem)}
+h2{font-size:2.5rem}
+.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+.btn{background:var(--rose);color:var(--paper);padding:.8rem 1.6rem;border-radius:99px}
+.env{position:relative;width:min(17rem,80vw);aspect-ratio:3/2;background:var(--blush);border-radius:.6rem;margin:1.5rem 0;overflow:hidden;padding:0}
+.env::before{content:"";position:absolute;inset:0;background:var(--paper);opacity:.65;clip-path:polygon(0 0,100% 0,50% 62%)}
+.env span{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);font-size:3rem;color:var(--rose)}
+#letter{display:none;background:var(--paper);border-radius:.4rem;padding:2rem 1.5rem;text-align:left;box-shadow:0 1rem 2.5rem #8a1b4a33}
+.open #letter{display:block}
+.sign{font:2rem Parisienne,cursive;color:var(--rose);text-align:right;margin:0}
+.flowers{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap}
+.flowers button{background:var(--paper);font-size:2.3rem;width:4.3rem;height:4.3rem;border-radius:50%}
+.flowers button[aria-pressed="true"]{background:var(--blush)}
+#wish{min-height:4rem;font-style:italic}
+#count{font-size:1.5rem;color:var(--rose);font-variant-numeric:tabular-nums}
+.heart{position:fixed;bottom:-2rem;pointer-events:none;color:var(--rose);animation:up linear forwards;z-index:5}
+@keyframes up{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.heart{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<h1>Rich Pearl</h1>
+<p>A new year is almost here, and I wanted my first wish to be for you.</p>
+<button class="env" id="env" aria-label="Open your letter"><span>♥</span></button>
+<p>Tap the envelope to open your letter</p>
+</section>
+
+<section id="letter" tabindex="-1">
+<h2>Dear Rich Pearl,</h2>
+<p>I know we’ve only known each other for about a month, and there’s still so much we haven’t discovered about each other. But I’m genuinely happy that our paths crossed.</p>
+<p>I’m looking forward to knowing you more, not just the things you share, but the little things that make you who you are.</p>
+<p>I don’t want to rush whatever might grow between us. I believe the best connections take time. I want us to enjoy getting to know each other naturally, with honesty, respect, patience, and no pressure.</p>
+<p>As this new year begins, I hope we get more chances to talk, laugh, share stories, and create memories.</p>
+<p>Let’s take things one day at a time and see where this journey takes us.</p>
+<p>Thank you for being part of the last little chapter of my year. I’m glad I got to meet you, and I’m excited to learn more about you in the year ahead.</p>
+<p>Happy New Year, Rich Pearl! ♡</p>
+<p class="sign">Here’s to new beginnings and getting to know each other,<br>AJ</p>
+</section>
+
+<section>
+<h2>A bouquet of wishes</h2>
+<p>Tap each flower.</p>
+<div class="flowers" id="flowers">
+<button aria-pressed="false" aria-label="Rose" data-w="May you feel appreciated every day, not only on special ones.">🌹</button>
+<button aria-pressed="false" aria-label="Tulip" data-w="May every new beginning bring you something good.">🌷</button>
+<button aria-pressed="false" aria-label="Blossom" data-w="May your heart be at peace, even when life gets busy.">🌸</button>
+<button aria-pressed="false" aria-label="Sunflower" data-w="May you always find a reason to smile.">🌻</button>
+</div>
+<p id="wish" aria-live="polite"></p>
+</section>
+
+<section>
+<h2 id="when">Until our new year</h2>
+<p id="count"></p>
+<button class="btn" id="burst">Send good wishes into 2027</button>
+<p id="after" aria-live="polite"></p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function hearts(n){for(let i=0;i<n;i++){const h=document.createElement('span');h.className='heart';h.textContent=['♥','♡','✿'][i%3];h.style.left=Math.random()*95+'vw';h.style.fontSize=1+Math.random()*1.6+'rem';h.style.animationDuration=4+Math.random()*4+'s';h.style.animationDelay=Math.random()*1.5+'s';document.body.append(h);setTimeout(()=>h.remove(),10000)}}
+$('env').onclick=()=>{document.body.classList.add('open');hearts(25);$('letter').scrollIntoView({behavior:'smooth'});$('letter').focus({preventScroll:true})};
+$('flowers').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed','true');$('wish').textContent=b.dataset.w;hearts(5)};
+$('burst').onclick=()=>{hearts(45);$('after').textContent='Sent, with warm wishes from AJ to Rich Pearl.'};
+const target=new Date(2027,0,1).getTime();
+function tick(){let s=Math.floor((target-Date.now())/1000);if(s<=0){$('when').textContent='Happy New Year 2027';$('count').textContent='Here’s to new beginnings, Rich Pearl.';return}const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);$('count').textContent=`${d} days, ${h} hours, ${m} minutes, ${s%60} seconds`;setTimeout(tick,1000)}
+tick();hearts(12);
+</script>
+</body>
+</html>
