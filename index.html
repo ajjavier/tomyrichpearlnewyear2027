@@ -76,6 +76,12 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
 <button class="btn" id="burst">Send good wishes into 2027</button>
 <p id="after" aria-live="polite"></p>
 </section>
+<h2>Write me back</h2>
+<form action="https://formspree.io/f/abcdwxyz" method="POST">
+  <textarea name="reply" required rows="5" aria-label="Your reply" placeholder="Your message for AJ" style="width:100%;font:inherit;padding:1rem;border-radius:.6rem;border:2px solid var(--blush);background:var(--paper);color:var(--ink)"></textarea>
+<p><button class="btn" type="submit">Send to AJ</button></p>
+</form>
+</section>
 </main>
 <script>
 const $=id=>document.getElementById(id);
