@@ -65,13 +65,12 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
 <button class="env" data-note="noteFamily" aria-expanded="false" aria-controls="noteFamily" aria-label="Open the letter for the family"><span>♥</span></button>
 <p class="hint">Tap the envelope to open</p>
 <div class="note" id="noteFamily" tabindex="-1" hidden>
-<p>Happy New Year 2027!</p>
+<p>Happy New Year!</p>
 <p>As we welcome another year, I want to extend my warmest wishes to all of you. May this year bring your family good health, happiness, peace of mind, and countless blessings.</p>
 <p>I may still be getting to know everyone, but I genuinely appreciate the warmth and kindness you’ve shown me. Thank you for making me feel welcome.</p>
 <p>May your family continue to share beautiful moments, overcome challenges together, and find more reasons to smile throughout the year.</p>
 <p>Wishing each of you success, happiness, and a year filled with wonderful memories.</p>
 <p>Here’s to a brighter and more meaningful 2027!</p>
-<p>With warm regards,</p>
 <p class="sign">Love, AJ</p>
 </div>
 </div>
@@ -80,7 +79,7 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
 <button class="env" data-note="noteFriends" aria-expanded="false" aria-controls="noteFriends" aria-label="Open the letter for her friends"><span>🥂</span></button>
 <p class="hint">Tap the envelope to open</p>
 <div class="note" id="noteFriends" tabindex="-1" hidden>
-<p>Happy New Year 2027!</p>
+<p>Happy New Year!</p>
 <p>May this year bring you new opportunities, genuine happiness, good health, and success in whatever you pursue.</p>
 <p>I hope you continue creating wonderful memories, reaching your goals, and finding more reasons to enjoy life. Keep supporting one another and making every moment count.</p>
 <p>Wishing you all a meaningful, exciting, and prosperous year ahead!</p>
@@ -134,7 +133,7 @@ document.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>{const n=$(b.d
 $('flowers').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed','true');$('wish').textContent=b.dataset.w;hearts(5)};
 $('burst').onclick=()=>{hearts(45);$('after').textContent='Sent, with warm wishes from AJ to Rich Pearl.'};
 const target=new Date('2027-01-01T00:00:00+08:00').getTime();
-  function tick(){let s=Math.floor((target-Date.now())/1000);if(s<=0){$('when').textContent='Happy New Year 2027';$('count').textContent='Here’s to new beginnings, Rich Pearl.';return}const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);$('count').textContent=`${d} days, ${h} hours, ${m} minutes, ${s%60} seconds`;setTimeout(tick,1000)}
+  function tick(){let s=Math.floor((target-Date.now())/1000);if(s<=0){$('when').textContent='Happy New Year';$('count').textContent='Here’s to new beginnings, Rich Pearl.';return}const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);$('count').textContent=`${d} days, ${h} hours, ${m} minutes, ${s%60} seconds`;setTimeout(tick,1000)}
 tick();hearts(12);
 </script>
 <div id="lock" style="position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1rem">
