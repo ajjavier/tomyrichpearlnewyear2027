@@ -134,7 +134,7 @@ $('env').onclick=()=>{document.body.classList.add('open');hearts(25);$('letter')
 document.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>{const n=$(b.dataset.note),open=n.hidden;n.hidden=!open;b.setAttribute('aria-expanded',open);b.nextElementSibling.textContent=open?'Tap the envelope to close':'Tap the envelope to open';if(open){hearts(25);n.scrollIntoView({behavior:'smooth',block:'nearest'});n.focus({preventScroll:true})}});
 $('flowers').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed','true');$('wish').textContent=b.dataset.w;hearts(5)};
 $('burst').onclick=()=>{hearts(45);$('after').textContent='Sent, with warm wishes from AJ to Rich Pearl.'};
-const target=new Date('2027-01-01T00:00:00+08:00').getTime();
+const target=new Date('2026-01-01T00:00:00+08:00').getTime();
   function tick(){let s=Math.floor((target-Date.now())/1000);if(s<=0){$('when').textContent='Happy New Year 2027';$('count').textContent='Here’s to new beginnings, Rich Pearl.';return}const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);$('count').textContent=`${d} days, ${h} hours, ${m} minutes, ${s%60} seconds`;setTimeout(tick,1000)}
 tick();hearts(12);
 </script>
@@ -145,7 +145,7 @@ tick();hearts(12);
 </div>
 <script>
 (function(){
-const openAt=new Date('2027-01-01T00:01:00+08:00').getTime();
+const openAt=new Date('2026-01-01T00:01:00+08:00').getTime();
   const page=document.querySelector('main');
 page.inert=true;
 document.body.style.overflow='hidden';
